@@ -1,10 +1,11 @@
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import { computed, watch } from "vue";
 import { useCartStore } from "../stores/CartStore";
 import TitlePage from '@/components/TitlePage.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Button from '@/components/Button.vue';
-import IconClose from "../components/icons/IconClose.vue";
+import IconClose from "../components/Icons/IconClose.vue";
 import IconEmptyBasket from '../components/icons/IconEmptyBasket.vue';
 
 const cartStore = useCartStore();
@@ -58,7 +59,7 @@ watch(
                         </button>
                         <router-link class="cart-item__link" :to="`product/${item.type}/${item.id}`">
                             <div class="cart-img">
-                                <img :src="`/img/products/${item.type}/${item.img}`" :alt="item.title">
+                                <img :src="`${baseUrl}img/products/${item.type}/${item.img}`" :alt="item.title">
                             </div>
                             <div>{{ item.title }}</div>
                         </router-link>

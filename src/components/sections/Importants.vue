@@ -1,5 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import AppTitleSection from '../TitleSection.vue'
 import { IMPORTANTS } from '../../shared/constant.js'
 </script>
@@ -9,7 +10,7 @@ import { IMPORTANTS } from '../../shared/constant.js'
         <AppTitleSection :title="'Что для нас важно'" />
         <div class="importants-list">
             <div class="importants-list__item" v-for="(important, i) in IMPORTANTS" :key="i">
-                <img :src="`/img/importants/${important.img}`" :alt="important.title">
+                <img :src="`${baseUrl}img/importants/${important.img}`" :alt="important.title">
                 <h4 class="importants-title">{{ important.title }}</h4>
                 <p class="importants-desc">{{ important.desc }}</p>
             </div>

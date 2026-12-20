@@ -1,7 +1,7 @@
 <script setup>
 import TitlePage from '@/components/TitlePage.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import IconCheck from '@/components/icons/IconCheck.vue';
+import IconCheck from '@/components/icons/iconCheck.vue';
 import Button from '@/components/Button.vue';
 
 </script>

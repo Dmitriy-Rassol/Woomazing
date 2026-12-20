@@ -3,8 +3,8 @@
 import { NAV_PATH, PHONE } from '@/shared/constant';
 import { ref } from 'vue';
 import { useCartStore } from "../stores/CartStore";
-import IconLogo from '@/components/icons/IconLogo.vue';
-import IconCart from '@/components/icons/IconCart.vue';
+import IconLogo from '@/components/Icons/IconLogo.vue';
+import IconCart from '@/components/Icons/IconCart.vue';
 import IconPhone from '@/components/icons/phone/IconPhone.vue';
 import IconPhoneHover from '@/components/icons/phone/IconPhoneHover.vue';
 import SubMenu from './SubMenu.vue';
@@ -51,7 +51,9 @@ const handleScroll = (evt, el) => {
     <div v-scroll="handleScroll" :class="[{ 'nav-fixed': !isFooter }]">
         <div class="container nav">
             <div class="nav-logo">
-                <IconLogo />
+                <router-link :to="'/'">
+                    <IconLogo />
+                </router-link>
             </div>
             <div class="nav-list">
                 <div class="nav-item" v-for="(item, i) in NAV_PATH" :key="i">

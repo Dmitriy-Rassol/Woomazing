@@ -11,7 +11,7 @@
 </template>
 
 <script setup>
-import IconNotFound from '../components/icons/IconNotFound.vue'
+import IconNotFound from '../components/Icons/IconNotFound.vue'
 import Button from '../components/Button.vue'
 </script>
 

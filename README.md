@@ -1,64 +1,54 @@
 # Woomazing
-## Магазин женской одежды
 
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/bf3913fe-4041-4b3f-9864-6f668f263616)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/69966081-0124-4496-a475-3c158df29ce2)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/7ee72883-b3fd-472b-97cc-1adef4c5a01b)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/47c13c0e-7fc4-4b1b-a2a3-6ecba6c986b5)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/ee5a1cce-27de-458f-b195-2a6fdbf5a55c)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/165647a2-e4f4-4a0b-9ea2-369a910cf3de)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/28863210-4f16-4c4e-9021-9ae284ea3502)
-![image](https://github.com/Dmitriy-Rassol/Woomazing/assets/52157280/ffaf7bdb-bd43-4738-a163-daac15649a04)
+Демонстрационный интернет-магазин женской одежды на Vue 3. Можно выбрать категорию, посмотреть фотографии и размеры, добавить несколько вариантов товара в корзину и пройти оформление заказа.
 
+[Открыть магазин](https://dmitriy-rassol.github.io/Woomazing/) · [Перейти в каталог](https://dmitriy-rassol.github.io/Woomazing/#/shop/category) · [Статус публикации](https://github.com/Dmitriy-Rassol/Woomazing/actions/workflows/pages.yml)
 
-This template should help get you started developing with Vue 3 in Vite.
+> Это демо. Заказы и сообщения не отправляются, оплата не списывается. Для проверки форм используйте вымышленные данные.
 
-## Recommended IDE Setup
+## Возможности
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+- Каталог с категориями, пагинацией и подборкой новинок.
+- Карточки товаров с описанием, выбором размера, количества и похожими товарами.
+- Корзина с расчётом стоимости и сохранением в localStorage браузера.
+- Формы с проверкой полей, страницы бренда и контактов.
+- Локальная админка для добавления и удаления товаров.
 
-## Customize configuration
+## Запуск
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+Понадобятся Git, Node.js 22 и npm.
 
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+~~~sh
+git clone https://github.com/Dmitriy-Rassol/Woomazing.git
+cd Woomazing
+npm ci
 npm run dev
-```
+~~~
 
-### Compile and Minify for Production
+Откройте [витрину](http://localhost:5173/Woomazing/) или [админку](http://localhost:5173/Woomazing/admin). Если порт занят, используйте адрес из терминала.
 
-```sh
+## Как изменить ассортимент
+
+Витрина читает [public/products.json](public/products.json). Локальный плагин [vite.catalog.js](vite.catalog.js) записывает изменения в тот же файл. Отдельный сервер и база данных не нужны.
+
+1. Положите фотографию в папку соответствующей категории внутри [public/img/products](public/img/products). Поддерживаются категории `coat`, `sweatshot`, `swimwear` и `tshirt`.
+2. В админке заполните данные, выберите категорию и укажите имя файла с расширением. Регистр букв должен совпадать.
+3. Для нескольких размеров отредактируйте массив `sizes` в JSON. В текущем формате поле размера называется `seze`, а остатка — `quantity`.
+4. Обновите витрину. Для публикации закоммитьте JSON и новые фотографии и отправьте изменения в `main`.
+
+Админка доступна в локальном режиме разработки и предпросмотра. Запускайте только один процесс Vite при редактировании каталога. На GitHub Pages опубликована статическая копия без админки.
+
+## Сборка и публикация
+
+~~~sh
 npm run build
-```
+npm run preview
+~~~
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+Vite создаёт сборку в `dist/`. При каждом обновлении `main` [GitHub Actions](.github/workflows/pages.yml) собирает проект с `VITE_PAGES=true` и публикует содержимое `dist/`. В этом режиме Vue Router использует ссылки с `#`, чтобы страницы открывались напрямую на статическом хостинге.
 
-```sh
-npm run test:unit
-```
+Для публикации из форка выберите **Settings → Pages → Source → GitHub Actions**. Если изменили название репозитория, обновите `base` в [vite.config.js](vite.config.js).
 
-### Lint with [ESLint](https://eslint.org/)
+## Стек
 
-```sh
-npm run lint
-```
-
-## Admin panel and server
-
-The project includes a minimal Express server with MongoDB. Start it with:
-
-```sh
-npm run start:server
-```
-
-The server uses `MONGO_URL` environment variable (default `mongodb://localhost:27017/woomazing`).
-An admin panel is available at `/admin` where products can be managed.
-
+Vue 3, Vue Router, Pinia, Axios, Vuelidate, Sass и Vite.

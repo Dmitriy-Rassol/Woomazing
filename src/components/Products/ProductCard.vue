@@ -1,4 +1,5 @@
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import IconArrowRight from '../icons/arrows/IconArrowRight.vue';
 defineProps({
     product: {
@@ -19,7 +20,7 @@ defineProps({
         <router-link class="card-link" :to="`/product/${product.type}/${product.id}`">
             <div class="card-img">
                 <IconArrowRight class="card-img__arrow" />
-                <img :src="`/img/products/${product.type}/${product.url}`" :alt="product.title">
+                <img :src="`${baseUrl}img/products/${product.type}/${product.url}`" :alt="product.title">
             </div>
             <p class="card-title">{{ product.title }}</p>
             <div class="card-price">

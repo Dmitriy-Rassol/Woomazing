@@ -2,9 +2,10 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import catalog from './vite.catalog.js'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), catalog],
   base: '/Woomazing/',
   build: {
     outDir: 'dist',
@@ -16,6 +17,6 @@ export default defineConfig({
     }
   },
   server: {
-    host: true
+    host: 'localhost'
   }
 })

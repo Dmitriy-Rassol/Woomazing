@@ -1,61 +1,79 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { getProducts, addProduct, deleteProduct } from '@/api';
+import { ref, onMounted } from 'vue'
+import { getProducts, addProduct, deleteProduct } from '@/api'
+import { CATEGORY } from '@/shared/constant'
 
-const products = ref([]);
-const form = ref({ name: '', price: 0, type: '' });
+const products = ref([])
+const error = ref('')
+const busy = ref(false)
+const emptyForm = () => ({
+  title: '', price: 1, type: 'coat', url: '', desc: '', size: 'S', quantity: 1
+})
+const form = ref(emptyForm())
 
-const fetchProducts = async () => {
-  const { data } = await getProducts();
-  products.value = data;
-};
+async function refresh(action) {
+  busy.value = true
+  error.value = ''
+  try {
+    if (action) await action()
+    const { data } = await getProducts()
+    if (!Array.isArray(data)) throw new Error()
+    products.value = data.toReversed()
+  } catch (err) {
+    error.value = err.response?.data?.error || 'Не удалось обновить каталог. Проверьте локальный сервер.'
+  } finally {
+    busy.value = false
+  }
+}
 
-const createProduct = async () => {
-  if (!form.value.name) return;
-  await addProduct(form.value);
-  form.value = { name: '', price: 0, type: '' };
-  fetchProducts();
-};
+function createProduct() {
+  const { size, quantity, ...product } = form.value
+  refresh(async () => {
+    await addProduct({ ...product, sizes: [{ seze: size, quantity }] })
+    form.value = emptyForm()
+  })
+}
 
-const removeProduct = async (id) => {
-  await deleteProduct(id);
-  fetchProducts();
-};
+function removeProduct(product) {
+  if (window.confirm('Удалить «' + product.title + '»?')) {
+    refresh(() => deleteProduct(product.id))
+  }
+}
 
-onMounted(fetchProducts);
+onMounted(() => refresh())
 </script>
 
 <template>
-  <div class="admin">
-    <h1>Admin Panel</h1>
+  <div class="admin section">
+    <h1>Каталог товаров</h1>
     <form @submit.prevent="createProduct">
-      <input v-model="form.name" placeholder="Name" />
-      <input v-model.number="form.price" placeholder="Price" type="number" />
-      <input v-model="form.type" placeholder="Type" />
-      <button type="submit">Add</button>
+      <input v-model.trim="form.title" placeholder="Название" required />
+      <label>Цена ($) <input v-model.number="form.price" type="number" min="0" step="0.01" required /></label>
+      <select v-model="form.type" aria-label="Категория">
+        <option v-for="item in CATEGORY.slice(1)" :key="item.type" :value="item.type">{{ item.title }}</option>
+      </select>
+      <label>Файл в public/img/products/{{ form.type }}/
+        <input v-model.trim="form.url" placeholder="Фото.webp" required />
+      </label>
+      <input v-model="form.desc" placeholder="Описание" />
+      <label>Размер <input v-model.trim="form.size" required /></label>
+      <label>Количество <input v-model.number="form.quantity" type="number" min="1" required /></label>
+      <button :disabled="busy" type="submit">Добавить товар</button>
     </form>
+    <p v-if="error" role="alert">{{ error }}</p>
     <ul>
-      <li v-for="p in products" :key="p._id">
-        {{ p.name }} - {{ p.price }}
-        <button @click="removeProduct(p._id)">Delete</button>
+      <li v-for="p in products" :key="p.id">
+        {{ p.title }} — {{ p.price }} $
+        <button :disabled="busy" @click="removeProduct(p)">Удалить</button>
       </li>
     </ul>
   </div>
 </template>
 
 <style scoped>
-.admin {
-  max-width: 600px;
-  margin: 20px auto;
-}
-form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-input {
-  flex: 1;
-  padding: 4px 8px;
-}
+.admin { max-width: 660px; margin: auto; }
+form { display: grid; gap: 12px; margin: 24px 0; }
+input, select, button { border: 1px solid #aaa; padding: 8px; }
+button { background: #467676; color: white; cursor: pointer; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
 </style>
-

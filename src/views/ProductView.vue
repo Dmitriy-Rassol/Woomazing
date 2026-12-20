@@ -1,4 +1,5 @@
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import { computed, reactive, watch } from "vue";
 import { useProductsStore } from "../stores/ProductsStore";
 import { useFilterStore } from "../stores/FilterStore";
@@ -106,7 +107,7 @@ watch(
         <ProductSkeleton v-if="!product || !category"/>
         <div v-else class="product-details__wrapper">
             <div class="product-details__img">
-                <img :src="`/img/products/${product.type}/${product.url}`" :alt="product.title">
+                <img :src="`${baseUrl}img/products/${product.type}/${product.url}`" :alt="product.title">
             </div>
             <div class="product-details__content">
                 <div class="product-details__price">

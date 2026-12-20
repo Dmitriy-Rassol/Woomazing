@@ -1,22 +1,23 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: (import.meta.env.VITE_PAGES ? createWebHashHistory : createWebHistory)(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
       name: 'home',
-      component: () => import('@/views/HomeView.vue')
+      component: () => import('@/Views/HomeView.vue')
     },
     {
       path: '/about',
       name: 'О бренде',
-      component: () => import('@/views/AboutView.vue')
+      component: () => import('@/Views/AboutView.vue')
     },
     {
       path: '/shop',
-      name: 'Магазин',
-      component: () => import('@/views/ShopView.vue'),
+      redirect: '/shop/category',
+      name: 'Каталог',
+      component: () => import('@/Views/ShopView.vue'),
       children: [
         {
           path: 'category',
@@ -33,7 +34,7 @@ const router = createRouter({
     {
       path: '/contacts',
       name: 'Контакты',
-      component: () => import('@/views/ContactsView.vue')
+      component: () => import('@/Views/ContactsView.vue')
     },
     {
       path: '/product/:type/:id',
@@ -43,7 +44,7 @@ const router = createRouter({
     {
       path: '/cart',
       name: 'Корзина',
-      component: () => import('@/views/CartView.vue')
+      component: () => import('@/Views/CartView.vue')
     },
     {
       path: '/order',
@@ -55,11 +56,11 @@ const router = createRouter({
       name: 'Заказ оформлен',
       component: () => import('@/views/ReceivedView.vue')
     },
-    {
+    ...(import.meta.env.VITE_PAGES ? [] : [{
       path: '/admin',
       name: 'Админ',
       component: () => import('@/views/AdminView.vue')
-    },
+    }]),
     {
       path: '/:pathMatch(.*)*',
       name: '404',

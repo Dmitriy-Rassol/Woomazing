@@ -1,4 +1,5 @@
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import Slider from '@/components/Slider.vue';
 import Button from '@/components/Button.vue'
 import { HEADER_SLIDER } from '@/shared/constant';
@@ -18,8 +19,8 @@ import { HEADER_SLIDER } from '@/shared/constant';
                 </template>
             </Slider>
             <div class="header-img">
-                <ProgressiveImage lazy-placeholder placeholder-src="/img/header/header-main.png"
-                    src='/img/header/header-main.png' alt="main" />
+                <ProgressiveImage lazy-placeholder :placeholder-src="baseUrl + 'img/header/header-main.png'"
+                    :src="baseUrl + 'img/header/header-main.png'" alt="main" />
             </div>
         </div>
     </div>

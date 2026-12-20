@@ -1,5 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
+const baseUrl = import.meta.env.BASE_URL
 import AppTitleSection from '../TitleSection.vue';
 import AppSlider from '../Slider.vue';
 import { TEAM } from '@/shared/constant.js'
@@ -12,7 +13,7 @@ import { TEAM } from '@/shared/constant.js'
         <div class="team-wrapper">
             <AppSlider class="slider" :classActive="'team-pagination'" :sliderContent="TEAM" :navigation="true">
                 <template #img="slotProps">
-                    <img :src="`/img/team_slider/${slotProps.img}`">
+                    <img :src="`${baseUrl}img/team_slider/${slotProps.img}`">
                 </template>
             </AppSlider>
             <div class="team-content">
